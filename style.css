@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 0.5rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+.cookie-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.cookie {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.cookie:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.cookie.cracked {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+.cookie.broken .left {
+    animation: slideLeft 0.6s forwards;
+}
+
+.cookie.broken .right {
+    animation: slideRight 0.6s forwards;
+}
+
+@keyframes slideLeft {
+    to {
+        transform: translateX(-120px) rotate(-30deg);
+        opacity: 0;
+    }
+}
+
+@keyframes slideRight {
+    to {
+        transform: translateX(120px) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+.cookie-half {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: #f4d03f;
+    border: 3px solid #d4af37;
+    border-radius: 50%;
+}
+
+.cookie-half.left {
+    left: 0;
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.cookie-half.right {
+    right: 0;
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+/* Add some spots to the cookie */
+.cookie-half::before,
+.cookie-half::after {
+    content: '';
+    position: absolute;
+    background: #d4af37;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+}
+
+.cookie-half.left::before {
+    top: 30%;
+    left: 30%;
+}
+
+.cookie-half.left::after {
+    top: 60%;
+    left: 20%;
+    width: 8px;
+    height: 8px;
+}
+
+.cookie-half.right::before {
+    top: 40%;
+    right: 30%;
+}
+
+.cookie-half.right::after {
+    top: 70%;
+    right: 25%;
+    width: 12px;
+    height: 12px;
+}
+
+.fortune-paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 280px;
+    padding: 2rem;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.fortune-paper.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+#fortuneText {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #333;
+    font-style: italic;
+    margin: 0;
+}
+
+.new-cookie-btn {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    background: white;
+    border: 3px solid #333;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.new-cookie-btn:hover {
+    background: #ffd700;
+    transform: scale(1.05);
+}
+
+.credits {
+    margin-top: 3rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
