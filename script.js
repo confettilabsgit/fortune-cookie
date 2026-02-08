@@ -38,6 +38,22 @@ const newCookieBtn = document.getElementById('newCookieBtn');
 const cookieContainer = document.getElementById('cookieContainer');
 
 let isOpen = false;
+let crumbs = [];
+
+function createCrumbs() {
+    // Create 6 crumbs
+    for (let i = 1; i <= 6; i++) {
+        const crumb = document.createElement('div');
+        crumb.className = `crumb crumb${i}`;
+        cookieContainer.appendChild(crumb);
+        crumbs.push(crumb);
+    }
+}
+
+function removeCrumbs() {
+    crumbs.forEach(crumb => crumb.remove());
+    crumbs = [];
+}
 
 cookieContainer.addEventListener('click', () => {
     if (isOpen) return;
@@ -46,6 +62,9 @@ cookieContainer.addEventListener('click', () => {
     cookie.classList.add('cracked');
     
     setTimeout(() => {
+        // Create crumbs before breaking
+        createCrumbs();
+        
         // Break animation
         cookie.classList.remove('cracked');
         cookie.classList.add('broken');
@@ -57,6 +76,9 @@ cookieContainer.addEventListener('click', () => {
             fortunePaper.classList.add('show');
             newCookieBtn.style.display = 'block';
             isOpen = true;
+            
+            // Remove crumbs after animation
+            setTimeout(removeCrumbs, 1000);
         }, 400);
     }, 500);
 });
